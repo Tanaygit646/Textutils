@@ -1,10 +1,10 @@
 import React from "react";
 
-export default function Navbar() {
+export default function Navbar(props) {
   return (
     <>
       <div>
-        <nav className="navbar navbar-expand-lg bg-body-tertiary">
+        <nav className={`navbar navbar-expand-lg bg-${props.mode}`}>
           <div className="container-fluid">
             <a className="navbar-brand" href="#">
               Navbar
@@ -44,6 +44,17 @@ export default function Navbar() {
                 </li>
               </ul>
             </div>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="switchCheckDefault"
+            />
+            <label class="form-check-label" for="switchCheckDefault">
+              light mode
+            </label>
           </div>
         </nav>
       </div>

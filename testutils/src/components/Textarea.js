@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export default function Textarea() {
+export default function Textarea(props) {
   const [text,setText] = useState("");
   const handleChange = (event)=>{
     setText(event.target.value);
@@ -8,11 +8,17 @@ export default function Textarea() {
   const ConvertToUppercase = ()=>{
     let newText = text.toUpperCase();
     setText(newText);
+    props.showAlert("success","Convert to Uppercase")
+
   }
   const convertToLowercase = ()=>{
     let newText = text.toLowerCase();
     setText(newText);
+    props.showAlert("success","Convert to lowercase")
   }
+  const clearText = ()=>{
+    setText("");
+   }
   return (
     <>
       <div className="mb-3">
@@ -28,9 +34,13 @@ export default function Textarea() {
         ></textarea>
         <button type="button" className="btn btn-primary my-3 mx-3" onClick={ConvertToUppercase}>Convert to Uppercase</button>
         <button type="button" className="btn btn-primary my-3 mx-3" onClick={convertToLowercase}>Convert to Lowercase</button>
-        <button type="button" className="btn btn-primary my-3 mx-3">Clear Text</button>
-        <button type="button" className="btn btn-primary my-3 mx-3">Word Count</button>
-        <button type="button" className="btn btn-primary my-3 mx-3">Character Count</button>
+        <button type="button" className="btn btn-primary my-3 mx-3" onClick={clearText}>Clear Text</button>
+      </div>
+      <div>
+        <h2>Preview</h2>
+        <p>{text}</p>
+        <h2>Count</h2>
+        <p>{text.split(" ").length} and {text.length}</p>
       </div>
     </>
   );
